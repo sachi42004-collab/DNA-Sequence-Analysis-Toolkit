@@ -1,0 +1,65 @@
+import tkinter as tk 
+from tkinter import messagebox
+from dna import DNASequence
+from mutation import detect_mutations
+from visualise import plot_gc_content, plot_codon_frequency
+root = tk.Tk()
+root.title("DNA Sequence Analysis Toolkit")
+root.geometry("500x600")
+Label = tk.Label(root, text="Enter DNA Sequence")
+Label.pack()
+Entry = tk.Entry(root, width= 40)
+Entry.pack()
+def show_gc_content():
+    seq = Entry.get()
+    dna = DNASequence(seq)
+    gc = dna.gc_content()
+    at = round(100 - gc, 2)
+    messagebox.showinfo("GC Content Result", f"GC: {gc}%\nAT: {at}%")
+Button = tk.Button(root, text= "GC Content", command= show_gc_content)
+Button.pack()
+def show_reverse_complement():
+    seq = Entry.get()
+    dna = DNASequence(seq)
+    rc = dna.reverse_complement()
+    messagebox.showinfo("Reverse Complemet", f"Reverse Complement: {rc}")
+Button = tk.Button(root, text="Reverse Complement", command= show_reverse_complement)
+Button.pack()
+def show_codon_frequency():
+    seq = Entry.get()
+    dna = DNASequence(seq)
+    cf = dna.codon_frequency()
+    messagebox.showinfo("Codon Frequency", f"{cf}")
+Button = tk.Button(root, text="Codon Frequency", command=show_codon_frequency)
+Button.pack()
+def show_translation():
+    seq = Entry.get()
+    dna = DNASequence(seq)
+    st = dna.translate()
+    messagebox.showinfo("Translation", f"{st}")
+Button = tk.Button(root, text="Translation", command= show_translation)
+Button.pack()
+def show_gc_chart():
+    seq = Entry.get()
+    dna = DNASequence(seq)
+    plot_gc_content(dna)
+Button = tk.Button(root, text= "GC% Chart", command= show_gc_chart)
+Button.pack()
+def show_codon_frequency_chart():
+    seq = Entry.get()
+    dna = DNASequence(seq)
+    plot_codon_frequency(dna)
+Button = tk.Button(root, text="Codon Frequency Chart", command= show_codon_frequency_chart)
+Button.pack()
+Label2 = tk.Label(root, text="Enter second DNA Sequence (For Mutation Detection)")
+Label2.pack()
+Entry2 = tk.Entry(root, width= 40)
+Entry2.pack()
+def show_mutation():
+    seq = Entry.get()
+    seq2 = Entry2.get()
+    sm = detect_mutations(seq,seq2)
+    messagebox.showinfo("Mutation", f"{sm}")
+Button = tk.Button(root, text= "Mutation", command= show_mutation)
+Button.pack()
+root.mainloop()
